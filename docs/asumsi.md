@@ -39,3 +39,10 @@ Minggu 2: nama atau kode yang hanya berisi spasi dianggap kosong (isBlank). Sett
 - Alasan: aset bisa dipakai bergantian tepat saat peminjam sebelumnya selesai, jadi tidak perlu jeda yang membuang jam pakai.
 - Dampak ke kode: JadwalPeminjaman.bentrok memakai isBefore (ketat), bukan isAfter yang dinegasikan.
 - Tes yang membuktikan: BatasBentrokTest.selesaiSamaDenganMulaiTidakBentrok
+
+## A-07: kuota dan penempatan jadwal
+- Pertanyaan: Apakah DIAJUKAN dihitung dalam kuota? Apakah DITOLAK atau DIBATALKAN masih menempati jadwal?
+- Keputusan: DIAJUKAN tidak dihitung dalam kuota (hanya DISETUJUI dan DIPINJAM). DITOLAK dan DIBATALKAN tidak menempati jadwal.
+- Alasan: pengajuan belum tentu disetujui, jadi belum memegang laptop. Pengajuan yang ditolak atau dibatalkan tidak akan memakai aset, jadi slot waktunya harus bisa dipakai peminjam lain.
+- Dampak ke kode: JadwalPeminjaman.ajukan menghitung kuota hanya dari status DISETUJUI dan DIPINJAM. JadwalPeminjaman.bentrok melewati peminjaman berstatus DITOLAK atau DIBATALKAN.
+- Tes yang membuktikan: KeputusanMinggu09Test (pengajuanBerstatusDiajukanTidakDihitungDalamKuota, peminjamanDitolakTidakMenempatiJadwal, peminjamanDibatalkanTidakMenempatiJadwal)
